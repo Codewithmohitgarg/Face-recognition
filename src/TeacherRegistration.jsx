@@ -25,7 +25,7 @@ const TeacherRegistration = () => {
     }
 
     try {
-      const response = await axios.post('http://localhost:5000/api/register-teacher', {
+      const response = await axios.post('https://backend-p5yp.onrender.com/api/register-teacher', {
         name: formData.name,
         email: formData.email,
         password: formData.password,

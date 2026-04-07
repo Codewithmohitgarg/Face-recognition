@@ -9,7 +9,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchLogs = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/attendance');
+        const response = await axios.get('https://backend-p5yp.onrender.com/api/attendance');
         setLogs(response.data);
         setLoading(false);
       } catch (err) {

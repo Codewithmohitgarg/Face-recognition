@@ -25,7 +25,7 @@ const Login = () => {
       console.log("Logging in...", email);
       
       // Backend Login API call
-      const response = await axios.post('http://localhost:5000/api/login', {
+      const response = await axios.post('https://backend-p5yp.onrender.com/api/login', {
         email: email,
         password: password
       }); 

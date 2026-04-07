@@ -28,7 +28,7 @@ const StudentRegistration = () => {
       console.log("Registering...", studentData.name);
       
       // YAHAN CHANGE HUA HAI: /api/register ki jagah ab /api/register-student hit hoga
-      await axios.post('http://localhost:5000/api/register-student', {
+      await axios.post('https://backend-p5yp.onrender.com/api/register-student', {
         ...studentData,
         image: image 
       }); 

@@ -47,7 +47,7 @@ const MarkAttendance = () => {
 
   const loadRegisteredFaces = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/students');
+      const response = await axios.get('https://backend-p5yp.onrender.com/api/students');
       const students = response.data;
       if (students.length === 0) {
         console.warn("No students found in DB");
@@ -57,7 +57,7 @@ const MarkAttendance = () => {
       const descriptors = await Promise.all(
         students.map(async (student) => {
           try {
-            const imgUrl = `http://localhost:5000${student.imagePath}`;
+            const imgUrl = `https://backend-p5yp.onrender.com${student.imagePath}`;
             const img = await faceapi.fetchImage(imgUrl);
             const detection = await faceapi.detectSingleFace(img).withFaceLandmarks().withFaceDescriptor();
             if (!detection) {
@@ -150,7 +150,7 @@ const MarkAttendance = () => {
 
   const markAttendanceInDB = async (rollNumbers) => {
     try {
-      const response = await axios.post('http://localhost:5000/api/attendance', {
+      const response = await axios.post('https://backend-p5yp.onrender.com/api/attendance', {
         presentRollNos: rollNumbers,
         subjectName: selectedSubject,
         teacherId: teacherInfo.id,
